@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #FF6B35;
+            margin-bottom: 20px;
+        }
+        
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #FF6B35;
+        }
+        
+        button {
+            background: #FF6B35;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background: #E85A2A;
+        }
+        
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e8f5e9;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .status.show {
+            display: block;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .modal.hidden {
+            display: none !important;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .close-btn {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #666;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Modal Behavior Test</h1>
+        
+        <div class="test-section">
+            <h3>Test Instructions:</h3>
+            <ol>
+                <li>Click "Open Modal" button</li>
+                <li>Close the modal (click X or outside)</li>
+                <li>Click "Open Modal" again</li>
+                <li>Repeat multiple times</li>
+            </ol>
+            <p><strong>Expected:</strong> Modal should open and close cleanly each time without dark overlay persisting</p>
+        </div>
+        
+        <div class="test-section">
+            <button onclick="openModal()">Open Modal</button>
+            <button onclick="testMultipleOpens()">Test 5x Open/Close</button>
+            <button onclick="resetTest()">Reset Test</button>
+            
+            <div id="status" class="status"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Test Results:</h3>
+            <div id="results"></div>
+        </div>
+    </div>
+    
+    <!-- Test Modal -->
+    <div id="testModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>Test Modal</h2>
+            <p>This is a test modal to verify the show/hide behavior.</p>
+            <p>Click the X or outside this box to close.</p>
+            <button onclick="closeModal()">Close Modal</button>
+        </div>
+    </div>
+    
+    <script>
+        let openCount = 0;
+        let closeCount = 0;
+        
+        function openModal() {
+            const modal = document.getElementById('testModal');
+            modal.classList.remove('hidden');
+            openCount++;
+            updateStatus(`Modal opened (${openCount} times)`);
+            logResult(`✅ Opened modal #${openCount}`);
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('testModal');
+            modal.classList.add('hidden');
+            closeCount++;
+            updateStatus(`Modal closed (${closeCount} times)`);
+            logResult(`✅ Closed modal #${closeCount}`);
+        }
+        
+        function updateStatus(message) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.classList.add('show');
+            setTimeout(() => status.classList.remove('show'), 2000);
+        }
+        
+        function logResult(message) {
+            const results = document.getElementById('results');
+            const entry = document.createElement('div');
+            entry.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+            entry.style.padding = '5px';
+            entry.style.borderBottom = '1px solid #eee';
+            results.insertBefore(entry, results.firstChild);
+        }
+        
+        async function testMultipleOpens() {
+            logResult('🧪 Starting automated test...');
+            for (let i = 0; i < 5; i++) {
+                openModal();
+                await sleep(500);
+                closeModal();
+                await sleep(500);
+            }
+            logResult('✅ Automated test complete!');
+        }
+        
+        function resetTest() {
+            openCount = 0;
+            closeCount = 0;
+            document.getElementById('results').innerHTML = '';
+            logResult('🔄 Test reset');
+        }
+        
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        
+        // Click outside to close
+        document.getElementById('testModal').addEventListener('click', (e) => {
+            if (e.target.id === 'testModal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

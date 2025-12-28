@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Positioning Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #FF6B35;
+            margin-bottom: 20px;
+        }
+        
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #FF6B35;
+            border-radius: 5px;
+        }
+        
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .pass {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        button {
+            background: #FF6B35;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background: #E85A2A;
+        }
+        
+        .content-spacer {
+            height: 2000px;
+            background: linear-gradient(to bottom, #fff 0%, #f0f0f0 100%);
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #999;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .modal.hidden {
+            display: none !important;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            margin: auto;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 28px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Modal Positioning Test Suite</h1>
+        
+        <div class="test-section">
+            <h3>Automated Tests</h3>
+            <button onclick="runAllTests()">Run All Tests</button>
+            <button onclick="clearResults()">Clear Results</button>
+            <div id="testResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Manual Test: Scroll Position</h3>
+            <p>1. Click "Open Modal" below</p>
+            <p>2. Close the modal</p>
+            <p>3. Scroll down to the bottom of this page</p>
+            <p>4. Click "Open Modal" again</p>
+            <p><strong>Expected:</strong> Modal should appear centered in viewport (no scrolling needed)</p>
+            <button onclick="openModal()">Open Modal</button>
+        </div>
+        
+        <div class="content-spacer">
+            ⬇️ Scroll down and click "Open Modal" button below ⬇️
+        </div>
+        
+        <div class="test-section">
+            <h3>Test After Scrolling</h3>
+            <button onclick="openModal()">Open Modal (After Scroll)</button>
+            <p>If you can see the modal without scrolling, the fix works! ✅</p>
+        </div>
+    </div>
+    
+    <!-- Modal at body level (correct positioning) -->
+    <div id="testModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>✅ Test Modal</h2>
+            <p>This modal should always appear centered in your viewport, regardless of scroll position.</p>
+            <p><strong>Current scroll position:</strong> <span id="scrollPos">0</span>px</p>
+            <button onclick="closeModal()">Close Modal</button>
+        </div>
+    </div>
+    
+    <script>
+        let testResults = [];
+        
+        function openModal() {
+            const modal = document.getElementById('testModal');
+            const scrollPos = document.getElementById('scrollPos');
+            scrollPos.textContent = window.scrollY;
+            
+            document.body.style.overflow = 'hidden';
+            modal.classList.remove('hidden');
+            
+            logTest('Modal opened at scroll position: ' + window.scrollY + 'px', true);
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('testModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            
+            logTest('Modal closed successfully', true);
+        }
+        
+        function logTest(message, passed) {
+            testResults.push({ message, passed, time: new Date().toLocaleTimeString() });
+            updateResults();
+        }
+        
+        function updateResults() {
+            const container = document.getElementById('testResults');
+            container.innerHTML = testResults.map(result => `
+                <div class="test-result ${result.passed ? 'pass' : 'fail'}">
+                    [${result.time}] ${result.passed ? '✅' : '❌'} ${result.message}
+                </div>
+            `).join('');
+        }
+        
+        function clearResults() {
+            testResults = [];
+            updateResults();
+        }
+        
+        async function runAllTests() {
+            clearResults();
+            
+            // Test 1: Modal exists in DOM
+            const modal = document.getElementById('testModal');
+            logTest('Test 1: Modal element exists', modal !== null);
+            
+            // Test 2: Modal is at body level
+            const isBodyChild = modal && modal.parentElement === document.body;
+            logTest('Test 2: Modal is direct child of body', isBodyChild);
+            
+            // Test 3: Modal has fixed positioning
+            const styles = modal ? window.getComputedStyle(modal) : null;
+            const isFixed = styles && styles.position === 'fixed';
+            logTest('Test 3: Modal has position: fixed', isFixed);
+            
+            // Test 4: Open modal
+            openModal();
+            await sleep(500);
+            const isVisible = modal && !modal.classList.contains('hidden');
+            logTest('Test 4: Modal opens successfully', isVisible);
+            
+            // Test 5: Body scroll locked
+            const bodyOverflow = document.body.style.overflow;
+            logTest('Test 5: Body scroll locked when modal open', bodyOverflow === 'hidden');
+            
+            // Test 6: Close modal
+            closeModal();
+            await sleep(500);
+            const isClosed = modal && modal.classList.contains('hidden');
+            logTest('Test 6: Modal closes successfully', isClosed);
+            
+            // Test 7: Body scroll restored
+            const bodyScrollRestored = document.body.style.overflow === '';
+            logTest('Test 7: Body scroll restored after close', bodyScrollRestored);
+            
+            // Test 8: No duplicate modals
+            const modalCount = document.querySelectorAll('#testModal').length;
+            logTest('Test 8: Only one modal instance exists', modalCount === 1);
+            
+            // Test 9: ESC key closes modal
+            openModal();
+            await sleep(300);
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+            await sleep(300);
+            const closedByEsc = modal && modal.classList.contains('hidden');
+            logTest('Test 9: ESC key closes modal', closedByEsc);
+            
+            logTest('=== All automated tests complete ===', true);
+        }
+        
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        
+        // ESC key listener
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('testModal');
+                if (modal && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            }
+        });
+        
+        // Click outside to close
+        document.getElementById('testModal').addEventListener('click', (e) => {
+            if (e.target.id === 'testModal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

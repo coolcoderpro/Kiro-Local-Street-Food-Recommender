@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Grouped Locations Modal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-info h2 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .test-info ul {
+            line-height: 1.8;
+        }
+        .test-info code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        iframe {
+            width: 100%;
+            height: 800px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <h2>✅ Grouped Location Modal Test</h2>
+        <p><strong>Status:</strong> Implementation Complete</p>
+        <p><strong>What to test:</strong></p>
+        <ul>
+            <li>Click the <code>"Browse All Locations"</code> button</li>
+            <li>Verify locations are grouped into 6 categories:
+                <ul>
+                    <li>Central / Commercial Areas (5 locations)</li>
+                    <li>Traditional South Bengaluru (6 locations)</li>
+                    <li>Residential + Student Areas (4 locations)</li>
+                    <li>Old Market / Heritage Areas (4 locations)</li>
+                    <li>North & West Bengaluru (5 locations)</li>
+                    <li>IT / Tech Corridor Areas (8 locations)</li>
+                </ul>
+            </li>
+            <li>Each group should have a colored header with title</li>
+            <li>Location chips should be in a grid layout</li>
+            <li>Clicking a location should auto-fill and search</li>
+            <li>Hover effects should work (chips turn purple)</li>
+        </ul>
+        <p><strong>Server:</strong> Running on <a href="http://localhost:3003" target="_blank">http://localhost:3003</a></p>
+    </div>
+    
+    <iframe src="http://localhost:3003"></iframe>
+</body>
+</html>

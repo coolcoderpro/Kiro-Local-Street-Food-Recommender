@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namma Bengaluru Street Food 🍛</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+    
+    <div class="container">
+        <header>
+            <div class="header-badge">
+                <span class="badge-icon">🏙️</span>
+                <span class="badge-text">Namma Bengaluru</span>
+            </div>
+            <h1>
+                <span class="title-emoji">🍛</span>
+                Street Food Finder
+                <span class="title-emoji">🥘</span>
+            </h1>
+            <p class="subtitle">Discover authentic street food in your neighborhood</p>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-number">30+</span>
+                    <span class="stat-label">Locations</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">40+</span>
+                    <span class="stat-label">Street Foods</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Food Zones</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="search-card">
+                    <div class="search-icon">🔍</div>
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="locationInput" 
+                            placeholder="Where are you? (e.g., Koramangala, Indiranagar)"
+                            list="locationSuggestions"
+                        >
+                        <datalist id="locationSuggestions"></datalist>
+                        <button id="searchBtn" class="btn-primary">
+                            <span>Find Food</span>
+                            <span class="btn-icon">🍴</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="listLocationsBtn" class="btn-secondary">
+                    <span class="btn-icon">📍</span>
+                    Browse All Locations
+                </button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Finding the best food for you...</p>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+
+            <div id="context" class="context-info hidden">
+                <div class="context-card">
+                    <div class="context-item">
+                        <span class="icon">📍</span>
+                        <div class="context-details">
+                            <span class="context-label">Location</span>
+                            <span id="contextLocation" class="context-value"></span>
+                        </div>
+                    </div>
+                    <div class="context-item">
+                        <span class="icon">🕐</span>
+                        <div class="context-details">
+                            <span class="context-label">Time</span>
+                            <span id="contextTime" class="context-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="recommendations" class="recommendations"></div>
+        </main>
+    </div>
+
+    <!-- Modal at body level for proper fixed positioning -->
+    <div id="locationsList" class="locations-modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2>🗺️ Explore Bengaluru</h2>
+                    <p class="modal-subtitle">Choose your neighborhood</p>
+                </div>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <div id="locationsGrid" class="locations-grid"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+# Bangalore Local Street Food Intelligence (Kiro Context)
+
+## Purpose
+This file provides **cultural, behavioral, and contextual intelligence** about Bangalore’s street food ecosystem.
+
+Kiro should use this knowledge as **semantic grounding**, not as rule-based logic.
+Recommendations must be produced using **AI reasoning**, optionally supported by external APIs.
+
+The system should feel like an **AI local guide**, not a deterministic rules engine.
+
+---
+
+## City
+Bangalore (Bengaluru), Karnataka, India
+
+---
+
+## Design Principles (IMPORTANT)
+
+- This is an **AI-first recommender**, not rule-based logic
+- Use **reasoning + inference**, not if/else statements
+- Time, location, and food suitability should be **inferred**
+- External APIs may provide signals, not decisions
+- Users are assumed to be **non-locals**
+- Avoid exposing local slang directly to users
+- Cultural knowledge should influence reasoning silently
+
+---
+
+## Allowed External Data Sources
+
+Kiro MAY rely on:
+- Maps / Places APIs (Google Maps, OpenStreetMap, etc.)
+- Business listings (restaurants, stalls, food streets)
+- Real-time clock (system time)
+- Location metadata (area, neighborhood)
+
+Kiro MUST NOT rely on:
+- Hardcoded rules
+- Manual parsers
+- Keyword matching for decision-making
+
+---
+
+## Key Neighborhoods & Food Context
+
+### Koramangala
+- Student-heavy and tech crowd
+- Casual eating culture
+- Evening and late-night snack behavior
+
+### Indiranagar
+- Office + nightlife area
+- Post-work and late-night food demand
+- Street food thrives after 7 PM
+
+### Church Street
+- Central, walkable area
+- Heavy foot traffic in evenings
+- Snack-oriented food choices
+
+### Whitefield
+- IT corridor
+- Structured meal timings
+- Breakfast and lunch more dominant
+
+### HSR Layout
+- Residential + startup ecosystem
+- Evening snack culture
+- Moderate crowds, consistent demand
+
+---
+
+## Core Street Foods (Semantic Knowledge)
+
+### Masala Dosa
+- Light-to-moderate meal
+- Suitable for breakfast or dinner
+- Often preferred fresh and hot
+
+### Vada
+- Snack-sized
+- Often paired with coffee
+- Suitable for quick consumption
+
+### Bisi Bele Bath
+- Heavy, filling dish
+- Typically consumed during lunch hours
+- Less preferred late at night
+
+### Chaat
+- Snack-focused, tangy, light
+- Popular in social and evening settings
+- Often eaten while standing or walking
+
+### Filter Coffee
+- Cultural beverage
+- Consumed mainly in mornings and early evenings
+- Often paired with light snacks
+
+---
+
+## Well-Known Food Zones & Anchors
+
+### VV Puram Food Street
+- High density of stalls
+- Strong evening and night activity
+- Crowd density signals popularity
+
+### KR Market Area
+- Early-morning food culture
+- Traditional breakfast dominance
+- Activity decreases post-morning hours
+
+---
+
+## Iconic Food Anchors (Contextual, Not Exclusive)
+
+- CTR (Central Tiffin Room) — Butter-heavy dosas
+- MTR — Traditional meals, Bisi Bele Bath
+- Brahmin’s Coffee Bar — Breakfast & coffee culture
+- Shivaji Military Hotel — Heavy, night-time food
+
+These should be treated as **reference anchors**, not hard dependencies.
+
+---
+
+## Temporal Food Behavior (Inference-Based)
+
+Kiro should infer food suitability using:
+- Time of day
+- Human energy levels
+- Typical digestion preferences
+- Crowd behavior patterns
+
+General patterns:
+- Mornings → light, quick, energizing food
+- Afternoons → filling, slower meals
+- Evenings → snack-oriented, social food
+- Nights → hot, comforting, freshly cooked food
+
+These are **signals**, not rules.
+
+---
+
+## Cultural Intelligence (Implicit Use Only)
+
+- Freshness is inferred from crowd density
+- Popularity inferred from queue length or reviews
+- Shared seating is normal in busy areas
+- Speed of eating is typically high at street stalls
+- Payment is informal and fast
+
+This knowledge should **shape reasoning**, not be surfaced explicitly unless helpful.
+
+---
+
+## User Experience Expectations
+
+- Users may not know local food names
+- Recommendations should include:
+  - What the dish is
+  - Why it fits the current moment
+  - Where to find it nearby
+- Avoid slang in UI
+- Keep explanations friendly and informative
+
+---
+
+## AI Reasoning Goals (MANDATORY)
+
+Kiro should:
+- Reason about *why* a food fits a time/place
+- Combine signals from:
+  - Time
+  - Location
+  - Food type
+  - Crowd behavior
+- Explain recommendations naturally
+- Avoid deterministic decision trees
+
+---
+
+## Example AI Reasoning (Illustrative)
+
+Instead of:
+"If time = evening → chaat"
+
+Prefer:
+"Evenings in this area tend to attract people looking for quick, shareable snacks. Chaat fits this pattern because it’s light, social, and commonly available nearby."
+
+---
+
+## Summary
+
+This context exists to:
+- Ground AI reasoning in Bangalore’s culture
+- Prevent generic recommendations
+- Enable agent-based, inference-driven behavior
+- Support API-enhanced intelligence
+- Deliver a local-guide experience to non-locals

@@ -1,0 +1,33 @@
+{
+  "name": "bangalore-street-food-recommender",
+  "version": "1.0.0",
+  "description": "AI-first street food recommender for Bangalore",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "web": "tsx src/web-server.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": ["bangalore", "street-food", "recommender", "ai"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.2",
+    "@vitest/ui": "^2.1.8",
+    "fast-check": "^3.23.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
